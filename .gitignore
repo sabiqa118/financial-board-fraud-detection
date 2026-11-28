@@ -2,7 +2,7 @@
 venv/
 .venv/
 
-# Data (too big for GitHub)
+# Data 
 data/*
 !data/.gitkeep
 
