@@ -94,7 +94,7 @@ financial-board-fraud-detection/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/sabiqa118/financial-board-fraud-detection
 cd financial-board-fraud-detection
 ```
 
