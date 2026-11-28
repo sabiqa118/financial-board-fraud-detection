@@ -1,0 +1,16 @@
+# Virtual environment
+venv/
+.venv/
+
+# Data (too big for GitHub)
+data/*
+!data/.gitkeep
+
+# Notebook and Python junk
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# Models and OS files
+*.pkl
+.DS_Store
