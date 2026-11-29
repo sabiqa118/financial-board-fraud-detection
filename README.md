@@ -11,7 +11,7 @@
 
 <br/>
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/e0f5bbd5-6a7a-4d51-bdbb-b7457763824a" />
+<img width="1917" height="907" alt="dashboard" src="https://github.com/user-attachments/assets/36537b32-6a82-4d07-86d1-59d30da934ed" />
 
 </div>
 
