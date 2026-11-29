@@ -1,15 +1,22 @@
 
 from pathlib import Path
+import json
 
 import joblib
 import pandas as pd
 
-# Project paths
+# 1. Project paths
 BASE_DIR = Path(__file__).resolve().parents[1]
-MODEL_PATH = BASE_DIR / "models" / "best_model.pkl"
 
-# Load trained pipeline
+MODEL_PATH = BASE_DIR / "models" / "fraud_model.joblib"
+THRESHOLD_PATH = BASE_DIR / "models" / "threshold.json"
+
+# 2. Load trained model
 model = joblib.load(MODEL_PATH)
+
+# 3. Load selected threshold
+with open(THRESHOLD_PATH, "r") as file:
+    threshold = json.load(file)["threshold"]
 
 
 def predict_transaction(transaction):
@@ -25,14 +32,13 @@ def predict_transaction(transaction):
     # Get fraud probability
     fraud_probability = model.predict_proba(df)[0, 1]
 
-    # Apply decision threshold
-    threshold = 0.98
-
+    # Apply selected threshold
     prediction = int(fraud_probability >= threshold)
 
     return {
         "prediction": prediction,
         "fraud_probability": float(fraud_probability),
+        "threshold": float(threshold),
         "result": (
             "Fraudulent" if prediction == 1
             else "Legitimate"
@@ -42,7 +48,6 @@ def predict_transaction(transaction):
 
 if __name__ == "__main__":
 
-    # Example transaction
     sample_transaction = {
         "amt": 150.00,
         "hour": 23,
@@ -63,3 +68,4 @@ if __name__ == "__main__":
         f"Fraud probability: "
         f"{result['fraud_probability']:.2%}"
     )
+    print(f"Decision threshold: {result['threshold']:.4f}")

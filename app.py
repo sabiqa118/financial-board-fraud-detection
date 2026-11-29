@@ -1,5 +1,6 @@
 
 from pathlib import Path
+import json
 import sys
 
 import streamlit as st
@@ -10,12 +11,11 @@ import plotly.graph_objects as go
 
 
 BASE_DIR = Path(__file__).resolve().parent
-DATA_PATH = BASE_DIR / "data" / "fraudTest.csv"
+DATA_PATH = BASE_DIR / "sample" / "sample_transactions.csv"
 IMAGE_DIR = BASE_DIR / "images"
+METRICS_PATH = BASE_DIR / "models" / "metrics.json"
 
 sys.path.append(str(BASE_DIR / "src"))
-
-from predict import predict_transaction
 
 
 st.set_page_config(
@@ -23,6 +23,17 @@ st.set_page_config(
     page_icon="🔍",
     layout="wide",
     initial_sidebar_state="expanded"
+)
+
+try:
+    from predict import predict_transaction, threshold
+except FileNotFoundError:
+    st.error("Model file not found. Run: python src/train.py")
+    st.stop()
+
+metrics = (
+    json.loads(METRICS_PATH.read_text())
+    if METRICS_PATH.exists() else None
 )
 
 
@@ -340,6 +351,7 @@ if page == "Overview":
         "Monitor transaction activity and explore fraud detection insights."
     )
 
+    st.caption("Based on a 10% random sample of the test set, kept small for deployment.")
     st.markdown("### Performance Overview")
 
     c1, c2, c3, c4 = st.columns(4)
@@ -441,7 +453,7 @@ if page == "Overview":
 
     st.markdown("---")
 
-    st.markdown("### Recent Dataset Entries")
+    st.markdown("### Sample Transactions")
 
     display_columns = [
         col for col in [
@@ -576,7 +588,7 @@ elif page == "Transaction Checker":
             with c1:
                 metric_card(
                     "FRAUD PROBABILITY",
-                    f"{probability:.2%}",
+                    f"{probability:.1%}",
                     True
                 )
 
@@ -586,7 +598,14 @@ elif page == "Transaction Checker":
                     result["result"]
                 )
 
-            st.markdown("#### Risk Probability")
+            st.caption(
+                f"A transaction is flagged when its risk score reaches "
+                f"{result['threshold']:.1%}. The score is not a calibrated "
+                f"probability, because the model was trained with class "
+                f"weights that push scores upward."
+            )
+
+            st.markdown("#### Risk Score")
 
             st.progress(
                 max(0.0, min(1.0, probability))
@@ -692,14 +711,32 @@ elif page == "Model Information":
         metric_card("ALGORITHM", "XGBoost")
 
     with c2:
-        metric_card("PR-AUC (NOTEBOOK)", "0.881", True)
+        metric_card(
+            "PR-AUC (TEST SET)",
+            f"{metrics['pr_auc']:.3f}" if metrics else "n/a",
+            True
+        )
 
     with c3:
-        metric_card("DECISION THRESHOLD", "0.98")
+        metric_card("DECISION THRESHOLD", f"{threshold:.4f}",
+        True
+    )
+
+    if metrics:
+        c4, c5, c6 = st.columns(3)
+
+        with c4:
+            metric_card("PRECISION", f"{metrics['precision']:.2f}")
+
+        with c5:
+            metric_card("RECALL", f"{metrics['recall']:.2f}")
+
+        with c6:
+            metric_card("F1-SCORE", f"{metrics['f1']:.2f}")
 
     st.markdown("<br>", unsafe_allow_html=True)
 
-    st.markdown("### Model Performance Comparison")
+    st.markdown("### Notebook Model Comparison")
 
     comparison = pd.DataFrame({
         "Model": [
@@ -743,9 +780,9 @@ elif page == "Model Information":
     )
 
     st.info(
-        "The reported notebook results are historical evaluation "
-        "results. They should not be interpreted as a fresh "
-        "evaluation of the currently saved model."
+        "The chart shows the experiments from the modeling notebook. "
+        "The cards above show the final saved model, evaluated once "
+        "on the untouched test set by train.py."
     )
 
     st.markdown("### About This System")
