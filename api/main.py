@@ -27,7 +27,7 @@ HISTORY_COLUMNS = [
 ]
 
 TRANSACTION_FIELDS = """
-    id, customer_id, trans_num, trans_time, amt, category, merchant,
+    id, customer_id, trans_num, trans_time, amt, category, merchant,is_fraud_label,
     score, tier, reasons, model_version, status
 """
 
