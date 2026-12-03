@@ -1,0 +1,6 @@
+{
+    "model_version": "xgb-history-2026-12-03",
+    "block": 0.9543741345405579,
+    "review": 0.8878530859947205,
+    "review_target_recall": 0.95
+}

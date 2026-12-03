@@ -14,3 +14,4 @@ __pycache__/
 # Models and OS files
 *.pkl
 .DS_Store
+.env
