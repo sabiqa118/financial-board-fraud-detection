@@ -15,8 +15,7 @@
 
 <br/>
 
-<img width="1897" height="906" alt="Screenshot 2026-12-03 200026" src="https://github.com/user-attachments/assets/a3e787ec-54d6-4dca-a430-ad0769e0c598" />
-" alt="Fraud-Guard customer dashboard with an Is this you? alert" width="100%" />
+<img width="1897" height="906" alt="Screenshot 2026-12-03 200026" src="https://github.com/user-attachments/assets/a3e787ec-54d6-4dca-a430-ad0769e0c598" alt="Fraud-Guard customer dashboard with an Is this you? alert" width="100%" />
 
 </div>
 
